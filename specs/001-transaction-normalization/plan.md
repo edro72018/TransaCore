@@ -105,6 +105,7 @@ src/
     ├── models.py
     ├── normalization.py
     ├── validation.py
+    ├── processing.py
     ├── metrics.py
     ├── storage.py
     └── web/
@@ -128,6 +129,7 @@ tests/
 │   ├── test_validation.py
 │   └── test_metrics.py
 └── integration/
+    ├── test_processing.py
     ├── test_storage.py
     └── test_web.py
 docs/
@@ -138,8 +140,8 @@ pyproject.toml
 ```
 
 **Decisión de estructura**: Un solo paquete `src/transacore` agrupa
-normalización, validación, métricas, almacenamiento e interfaz sin crear
-servicios separados. Las rutas coordinan casos de uso y presentación; la lógica
-de negocio no se implementa en ellas ni en las plantillas. El diseño mantiene
-una instancia de SQLite y permite probar cada módulo de dominio sin iniciar un
-servidor.
+normalización, validación, procesamiento, métricas, almacenamiento e interfaz
+sin crear servicios desplegables separados. `processing.py` coordina el flujo
+por archivo; las rutas coordinan casos de uso y presentación sin implementar
+lógica de negocio. El diseño mantiene una instancia de SQLite y permite probar
+cada módulo de dominio sin iniciar un servidor.
