@@ -12,3 +12,15 @@ extensions/*/local-config.yml
 # Execution consent is stored separately in the user's local trust registry.
 integrations/packages/
 integrations/packages.json
+
+# Other local state that is not meant to be shared.
+specify-local.json
+
+# .md Files
+constitution_draft.md
+
+# . Files
+.python-version
+.specify
+.github
+

@@ -1,2 +1,30 @@
-contitution_draft.md
+# Machine-local Spec Kit state — not meant to be shared.
+# Managed by the Specify CLI; safe to edit (your changes are preserved on refresh).
+
+# Local pointer to the current feature directory. Rewritten every time you
+# switch features, so it is per-checkout state rather than something to share.
+feature.json
+
+# Per-machine extension config overrides.
+extensions/*/local-config.yml
+
+# Executable adapter packages and their per-checkout provenance registry.
+# Execution consent is stored separately in the user's local trust registry.
+integrations/packages/
+integrations/packages.json
+
+# Other local state that is not meant to be shared.
+specify-local.json
+
+# .md Files
+constitution_draft.md
+
+# . Files
+.python-version
+.specify
+.github
+.venv
+
+# Carpeta
+/specs
 
