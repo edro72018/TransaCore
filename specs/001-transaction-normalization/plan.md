@@ -52,6 +52,9 @@ registros. No se ha especificado un objetivo de latencia.
 - Los resultados se conservan sin vencimiento automático. SQLite no cifra sus
   archivos por defecto; la protección del archivo local corresponde al sistema
   operativo y a la persona que lo ejecuta.
+- Para eliminar el historial, la persona operadora borra manualmente el archivo
+  local de SQLite. La interfaz no ofrece borrado selectivo ni una acción para
+  borrar el historial.
 
 **Alcance**: Una persona operadora local, múltiples ejecuciones persistentes y
 hasta 1.000 registros por archivo. No incluye cuentas de usuario, operación

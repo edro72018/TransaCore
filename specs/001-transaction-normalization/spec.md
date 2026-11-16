@@ -13,9 +13,10 @@
 ### Sesión 2026-11-15
 
 - Q: ¿Qué vocabulario cerrado de estados debería usar TransaCore para representar las transacciones normalizadas? → A: pendiente, exitosa, fallida, cancelada
-- Q: ¿Durante cuánto tiempo deben seguir disponibles los datos de un procesamiento para consultarlos en la interfaz? → A: conservar los resultados localmente entre reinicios usando SQLite
+- Q: ¿Durante cuánto tiempo deben seguir disponibles los datos de un procesamiento para consultarlos en la interfaz? → A: conservar los resultados localmente entre reinicios
 - Q: ¿Los archivos de entrada de la primera versión contendrán solo datos de prueba o también transacciones reales con información sensible? → A: datos reales, sin identificadores personales ni datos de cuenta
 - Q: ¿Cuántas transacciones debe poder procesar un archivo JSON en la primera versión de TransaCore? → A: hasta 1.000 transacciones por archivo
+- Q: ¿Cómo debe poder eliminarse manualmente el historial de procesamientos guardado? → A: solo eliminando manualmente los datos locales de TransaCore; la interfaz no ofrecerá borrado selectivo ni una acción para borrar el historial
 
 ## Escenarios de usuario y pruebas *(obligatorio)*
 
@@ -258,8 +259,10 @@ inspeccionar un registro rechazado y su motivo.
   monetarios.
 - La interfaz está destinada a una persona operadora local; esta funcionalidad
   no requiere cuentas de usuario ni control de acceso multiusuario.
-- Los resultados guardados se conservan localmente sin vencimiento automático
-  hasta que se eliminen manualmente del almacenamiento de la aplicación.
+- Los resultados guardados se conservan localmente sin vencimiento automático.
+  Para eliminarlos, la persona operadora debe borrar manualmente los datos
+  locales de TransaCore; la interfaz no ofrece borrado selectivo ni una acción
+  para borrar el historial.
 - Los registros repetidos se procesan por separado y no se deduplican
   automáticamente.
 - Los archivos de la primera versión pueden contener transacciones reales, pero

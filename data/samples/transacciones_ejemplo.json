@@ -1,0 +1,69 @@
+[
+  {
+    "source": "alpha",
+    "id": "A-1001",
+    "amount": "+1,250.75",
+    "currency": "usd",
+    "status": "complete",
+    "date": "2025-03-08T10:00:00-0600"
+  },
+  {
+    "provider": "beta",
+    "referencia": "B-2001",
+    "importe": "-1.234,50",
+    "moneda": "€",
+    "estado": "aprobada",
+    "fecha": "08/03/2025"
+  },
+  {
+    "source": "alpha",
+    "id": "A-1001",
+    "amount": "+1,250.75",
+    "currency": "usd",
+    "status": "complete",
+    "date": "2025-03-08T10:00:00-0600"
+  },
+  {
+    "source": "alpha",
+    "id": "A-1002",
+    "amount": "50.00",
+    "currency": "XYZ",
+    "status": "pending",
+    "date": "2025-03-08"
+  },
+  {
+    "source": "alpha",
+    "amount": "12,34.56",
+    "currency": "USD",
+    "status": "complete",
+    "date": "2025-03-08"
+  },
+  {
+    "source": "alpha",
+    "amount": "25.00",
+    "currency": "USD",
+    "status": "in_process",
+    "date": "2025-03-08"
+  },
+  {
+    "source": "alpha",
+    "amount": "30.00",
+    "currency": "USD",
+    "status": "complete",
+    "date": "fecha-desconocida"
+  },
+  {
+    "source": "no_configurada",
+    "amount": "10",
+    "currency": "USD",
+    "status": "complete",
+    "date": "2025-03-08"
+  },
+  {
+    "source": "alpha",
+    "amount": "10.00",
+    "currency": "USD",
+    "status": "complete"
+  },
+  "este elemento no es un objeto"
+]

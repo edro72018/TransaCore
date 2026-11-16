@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}TransaCore{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/bootstrap.min.css') }}">
+  </head>
+  <body>
+    <nav class="navbar navbar-dark bg-dark mb-4">
+      <div class="container">
+        <a class="navbar-brand" href="/">TransaCore</a>
+        <span class="navbar-text">Procesamiento local de transacciones</span>
+      </div>
+    </nav>
+    <main class="container pb-5">
+      {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', path='/js/bootstrap.bundle.min.js') }}"></script>
+  </body>
+</html>

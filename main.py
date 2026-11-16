@@ -1,5 +1,4 @@
-def main():
-    print("Hello from normalizacion!")
+from transacore.main import main
 
 
 if __name__ == "__main__":

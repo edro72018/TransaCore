@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Procesamientos · TransaCore{% endblock %}
+
+{% block content %}
+  <h1 class="h2 mb-3">Procesamientos</h1>
+  <p class="text-body-secondary">Carga un archivo JSON para normalizar sus transacciones.</p>
+
+  {% if error %}
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+  {% endif %}
+
+  <section class="card mb-4" aria-labelledby="upload-title">
+    <div class="card-body">
+      <h2 class="h5 card-title" id="upload-title">Cargar transacciones</h2>
+      <form action="/runs" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label" for="file">Archivo JSON</label>
+          <input class="form-control" id="file" name="file" type="file" accept=".json,application/json" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Procesar archivo</button>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="history-title">
+    <h2 class="h4" id="history-title">Historial</h2>
+    {% if runs %}
+      <div class="table-responsive">
+        <table class="table table-striped align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Procesamiento</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Archivo</th>
+              <th scope="col">Total</th>
+              <th scope="col">Aceptadas</th>
+              <th scope="col">Rechazadas</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for run in runs %}
+              <tr>
+                <th scope="row"><a href="/runs/{{ run.id }}">#{{ run.id }}</a></th>
+                <td>{{ run.created_at }}</td>
+                <td>{{ run.file_name }}</td>
+                <td>{{ run.total_count }}</td>
+                <td>{{ run.valid_count }}</td>
+                <td>{{ run.rejected_count }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-body-secondary">Todavía no hay procesamientos guardados.</p>
+    {% endif %}
+  </section>
+{% endblock %}

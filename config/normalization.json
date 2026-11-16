@@ -1,0 +1,92 @@
+{
+  "max_records": 1000,
+  "canonical_statuses": [
+    "pendiente",
+    "exitosa",
+    "fallida",
+    "cancelada"
+  ],
+  "currencies": {
+    "supported": [
+      "CAD",
+      "EUR",
+      "GBP",
+      "MXN",
+      "USD"
+    ],
+    "aliases": {
+      "cad": "CAD",
+      "can$": "CAD",
+      "eur": "EUR",
+      "€": "EUR",
+      "gbp": "GBP",
+      "£": "GBP",
+      "mxn": "MXN",
+      "mx$": "MXN",
+      "usd": "USD",
+      "us$": "USD",
+      "$": "USD"
+    }
+  },
+  "sources": [
+    {
+      "name": "alpha",
+      "match": {
+        "field": "source",
+        "value": "alpha"
+      },
+      "fields": {
+        "amount": "amount",
+        "currency": "currency",
+        "status": "status",
+        "date": "date",
+        "source_id": "id"
+      },
+      "amount": {
+        "decimal_separator": ".",
+        "thousands_separator": ","
+      },
+      "status_map": {
+        "pending": "pendiente",
+        "complete": "exitosa",
+        "failed": "fallida",
+        "cancelled": "cancelada"
+      },
+      "date_formats": [
+        "%Y-%m-%dT%H:%M:%S%z",
+        "%Y-%m-%d %H:%M:%S",
+        "%Y-%m-%d"
+      ],
+      "timezone": "America/Mexico_City"
+    },
+    {
+      "name": "beta",
+      "match": {
+        "field": "provider",
+        "value": "beta"
+      },
+      "fields": {
+        "amount": "importe",
+        "currency": "moneda",
+        "status": "estado",
+        "date": "fecha",
+        "source_id": "referencia"
+      },
+      "amount": {
+        "decimal_separator": ",",
+        "thousands_separator": "."
+      },
+      "status_map": {
+        "pendiente": "pendiente",
+        "aprobada": "exitosa",
+        "rechazada": "fallida",
+        "anulada": "cancelada"
+      },
+      "date_formats": [
+        "%d/%m/%Y %H:%M:%S",
+        "%d/%m/%Y"
+      ],
+      "timezone": "Europe/Madrid"
+    }
+  ]
+}

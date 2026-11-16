@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Registros rechazados · TransaCore{% endblock %}
+
+{% block content %}
+  <p><a href="/runs/{{ run.id }}">← Volver al resumen</a></p>
+  <h1 class="h2">Registros rechazados · Procesamiento #{{ run.id }}</h1>
+
+  {% if rejections %}
+    {% for item in rejections %}
+      <article class="card mb-3">
+        <div class="card-header">
+          Registro {{ item.record_index }}{% if item.source %} · {{ item.source }}{% endif %}
+        </div>
+        <div class="card-body">
+          <h2 class="h6">Motivos</h2>
+          <ul>
+            {% for reason in item.reasons %}
+              <li>{{ reason.message }}</li>
+            {% endfor %}
+          </ul>
+          <h3 class="h6">Datos originales</h3>
+          <pre class="mb-0"><code>{{ item.raw_json }}</code></pre>
+        </div>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p class="alert alert-info" role="status">Este procesamiento no tiene registros rechazados.</p>
+  {% endif %}
+{% endblock %}

@@ -1,30 +1,35 @@
-# Machine-local Spec Kit state — not meant to be shared.
-# Managed by the Specify CLI; safe to edit (your changes are preserved on refresh).
-
-# Local pointer to the current feature directory. Rewritten every time you
-# switch features, so it is per-checkout state rather than something to share.
-feature.json
-
-# Per-machine extension config overrides.
+# Estado local de Spec Kit
+.specify/feature.json
 extensions/*/local-config.yml
-
-# Executable adapter packages and their per-checkout provenance registry.
-# Execution consent is stored separately in the user's local trust registry.
 integrations/packages/
 integrations/packages.json
-
-# Other local state that is not meant to be shared.
 specify-local.json
 
-# .md Files
-constitution_draft.md
+# Entorno virtual local
+.venv/
 
-# . Files
-.python-version
-.specify
-.github
-.venv
+# Cachés y artefactos generados por Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
 
-# Carpeta
-/specs
+# Base de datos local; se conserva instance/.gitkeep
+instance/transacore.sqlite3*
 
+# Archivos temporales del sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+.idea/

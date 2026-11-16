@@ -7,8 +7,12 @@ Las rutas de comandos son relativas a la raíz del proyecto.
 
 - Python 3.11 o posterior.
 - Navegador web moderno.
+- Para la alternativa con uv:
+  [uv instalado](https://docs.astral.sh/uv/getting-started/installation/) y
+  comprobado según la guía de
+  [primeros pasos](https://docs.astral.sh/uv/getting-started/first-steps/).
 
-## Instalación y ejecución
+## Instalación y ejecución con pip
 
 ```bash
 python -m venv .venv
@@ -17,14 +21,39 @@ python -m pip install -e ".[dev]"
 python -m transacore.main
 ```
 
-La aplicación debe indicar en español que está disponible en
-`http://127.0.0.1:8000`. Los comandos para activar el entorno virtual en otros
-sistemas se documentarán en el README.
+El servidor inicia en la terminal. Abre
+<http://127.0.0.1:8000> en el navegador. En Windows, consulta en el README el
+comando correspondiente para activar el entorno virtual.
+
+## Alternativa con uv
+
+Desde la raíz del proyecto, sincroniza el entorno con las dependencias de
+desarrollo:
+
+```bash
+uv sync --extra dev
+```
+
+Inicia la aplicación sin activar manualmente el entorno:
+
+```bash
+uv run --extra dev python -m transacore.main
+```
+
+Abre <http://127.0.0.1:8000>. `uv run` también sincroniza el entorno antes de
+ejecutar el comando; por ello, puedes omitir `uv sync` y ejecutar directamente
+el comando anterior después de instalar uv.
 
 ## Validación automatizada
 
 ```bash
 pytest
+```
+
+Con uv:
+
+```bash
+uv run --extra dev pytest
 ```
 
 Resultado esperado: las pruebas unitarias e integración terminan sin fallos.
@@ -35,9 +64,9 @@ Las pruebas de persistencia usan una base temporal, no el historial real de
 
 1. Abrir `http://127.0.0.1:8000`, cargar
    `data/samples/transacciones_ejemplo.json` y comprobar que la aplicación
-   presenta una ejecución.
-2. Comparar el total recibido con la suma de aceptadas y rechazadas; revisar
-   conteos por estado y totales separados por código de moneda.
+   presenta una ejecución con 10 elementos: 3 aceptados y 7 rechazados.
+2. Comprobar el conteo `exitosa: 3` y los totales `EUR: -1234.50` y
+   `USD: 2501.50`, sin combinar monedas.
 3. Abrir las transacciones aceptadas y combinar filtros de estado, moneda,
    fuente y fechas; comprobar que cada resultado satisface todos los filtros.
 4. Abrir los rechazos; comprobar que cada registro conserva su contenido de

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Transacciones · TransaCore{% endblock %}
+
+{% block content %}
+  <p><a href="/runs/{{ run.id }}">← Volver al resumen</a></p>
+  <h1 class="h2">Transacciones aceptadas · Procesamiento #{{ run.id }}</h1>
+
+  {% if error %}
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+  {% endif %}
+
+  <form class="row g-3 my-3" method="get">
+    <div class="col-sm-6 col-lg">
+      <label class="form-label" for="estado">Estado</label>
+      <select class="form-select" id="estado" name="estado">
+        <option value="">Todos</option>
+        {% for status in statuses %}
+          <option value="{{ status }}" {% if filters.estado == status %}selected{% endif %}>{{ status }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-sm-6 col-lg">
+      <label class="form-label" for="moneda">Moneda</label>
+      <select class="form-select" id="moneda" name="moneda">
+        <option value="">Todas</option>
+        {% for currency in currencies %}
+          <option value="{{ currency }}" {% if filters.moneda == currency %}selected{% endif %}>{{ currency }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-sm-6 col-lg">
+      <label class="form-label" for="fuente">Fuente</label>
+      <select class="form-select" id="fuente" name="fuente">
+        <option value="">Todas</option>
+        {% for source in sources %}
+          <option value="{{ source }}" {% if filters.fuente == source %}selected{% endif %}>{{ source }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-sm-6 col-lg">
+      <label class="form-label" for="desde">Desde (UTC)</label>
+      <input class="form-control" id="desde" name="desde" type="date" value="{{ filters.desde or '' }}">
+    </div>
+    <div class="col-sm-6 col-lg">
+      <label class="form-label" for="hasta">Hasta (UTC)</label>
+      <input class="form-control" id="hasta" name="hasta" type="date" value="{{ filters.hasta or '' }}">
+    </div>
+    <div class="col-12">
+      <button class="btn btn-primary" type="submit">Aplicar filtros</button>
+      <a class="btn btn-outline-secondary" href="/runs/{{ run.id }}/transactions">Limpiar</a>
+    </div>
+  </form>
+
+  {% if transactions %}
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr><th>Origen</th><th>Fuente</th><th>Monto</th><th>Moneda</th><th>Estado</th><th>Fecha (UTC)</th></tr>
+        </thead>
+        <tbody>
+          {% for item in transactions %}
+            <tr>
+              <td>{{ item.source_id or item.record_index }}</td>
+              <td>{{ item.source }}</td>
+              <td>{{ item.amount }}</td>
+              <td>{{ item.currency }}</td>
+              <td>{{ item.status }}</td>
+              <td>{{ item.occurred_at }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% elif not error %}
+    <p class="alert alert-info" role="status">No hay transacciones que coincidan con los filtros.</p>
+  {% endif %}
+{% endblock %}
