@@ -32,4 +32,7 @@ necesaria antes de planificar.
 
 ## Notas
 
-- Se revisó esta lista frente a la especificación completa; todos los criterios se cumplen.
+- Los dos criterios que piden excluir detalles de implementación no se marcan
+  porque la especificación documenta SQLite, elegido explícitamente durante la
+  aclaración. Los demás criterios se cumplen; los requisitos tecnológicos se
+  conservan porque forman parte del alcance y de la constitución del proyecto.
