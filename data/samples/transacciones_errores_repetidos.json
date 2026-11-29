@@ -1,0 +1,57 @@
+[
+  {
+    "source": "alpha",
+    "id": "ERROR-A-001",
+    "amount": "100.00",
+    "currency": "XYZ",
+    "status": "complete",
+    "date": "2026-11-20"
+  },
+  {
+    "source": "alpha",
+    "id": "ERROR-A-002",
+    "amount": "200.00",
+    "currency": "XYZ",
+    "status": "pending",
+    "date": "2026-11-21"
+  },
+  {
+    "provider": "beta",
+    "referencia": "ERROR-B-001",
+    "importe": "300,00",
+    "moneda": "XYZ",
+    "estado": "aprobada",
+    "fecha": "22/11/2026"
+  },
+  {
+    "source": "alpha",
+    "id": "ERROR-A-003",
+    "amount": "40.00",
+    "currency": "USD",
+    "status": "complete",
+    "date": "2026-02-30"
+  },
+  {
+    "provider": "beta",
+    "referencia": "ERROR-B-002",
+    "importe": "50,00",
+    "moneda": "EUR",
+    "estado": "aprobada"
+  },
+  {
+    "source": "alpha",
+    "id": "ERROR-A-004",
+    "amount": "75.00",
+    "currency": "USD",
+    "status": "complete",
+    "date": "2026-11-23"
+  },
+  {
+    "provider": "beta",
+    "referencia": "ERROR-B-003",
+    "importe": "125,00",
+    "moneda": "EUR",
+    "estado": "pendiente",
+    "fecha": "23/11/2026"
+  }
+]

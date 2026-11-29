@@ -17,6 +17,7 @@ dependencies = [
 
 [project.scripts]
 transacore = "transacore.main:main"
+transacore-agent = "agent.cli:main"
 
 [project.optional-dependencies]
 dev = [
@@ -29,6 +30,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 transacore = ["web/templates/*.html", "web/static/**/*"]
+skills = ["*/SKILL.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

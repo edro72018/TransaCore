@@ -1,0 +1,50 @@
+[
+  {
+    "source": "alpha",
+    "id": "VALID-A-001",
+    "amount": "1,000.50",
+    "currency": "us$",
+    "status": "complete",
+    "date": "2026-11-20T10:00:00-0600"
+  },
+  {
+    "source": "alpha",
+    "id": "VALID-A-002",
+    "amount": "250.00",
+    "currency": "USD",
+    "status": "pending",
+    "date": "2026-11-21"
+  },
+  {
+    "source": "alpha",
+    "id": "VALID-A-003",
+    "amount": "-50.50",
+    "currency": "$",
+    "status": "cancelled",
+    "date": "2026-11-22 14:30:00"
+  },
+  {
+    "provider": "beta",
+    "referencia": "VALID-B-001",
+    "importe": "2.000,00",
+    "moneda": "€",
+    "estado": "aprobada",
+    "fecha": "20/11/2026 12:00:00"
+  },
+  {
+    "provider": "beta",
+    "referencia": "VALID-B-002",
+    "importe": "-125,25",
+    "moneda": "EUR",
+    "estado": "rechazada",
+    "fecha": "21/11/2026"
+  },
+  {
+    "provider": "beta",
+    "referencia": "VALID-B-003",
+    "importe": "25,25",
+    "moneda": "eur",
+    "estado": "pendiente",
+    "fecha": "22/11/2026"
+  }
+]

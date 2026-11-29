@@ -101,11 +101,55 @@ y totales separados `EUR: -1234.50` y `USD: 2501.50`. La
 [guía de inicio y validación](specs/001-transaction-normalization/quickstart.md)
 describe más escenarios de comprobación.
 
+También puedes cargar `data/samples/transacciones_validas.json` (6 válidos,
+sin rechazos) y `data/samples/transacciones_errores_repetidos.json` (2 válidos,
+5 rechazados). Consulta los [resultados esperados de los archivos de entrada](data/samples/README.md).
+
 La configuración de fuentes, campos, separadores monetarios, alias de moneda,
 estados y fechas está en [config/normalization.json](config/normalization.json).
-Los datos se procesan localmente y no se envían a servicios externos. No uses
+Con el proveedor `mock`, los datos se procesan localmente. Al configurar una API
+LLM, se envían a ella la petición y la evidencia textual de las skills. No uses
 esta instalación sin proteger el archivo local si el contenido requiere
 confidencialidad adicional.
+
+## Agentes personalizados
+
+Después de cargar el archivo de ejemplo desde la web, ejecuta desde la raíz:
+
+```bash
+uv run python -m agent --agente analista
+uv run python -m agent --agente auditor --texto "¿Qué debo corregir primero?"
+uv run transacore-agent --run 1 --json
+```
+
+Sin `--run` se consulta la última corrida. `--db` permite seleccionar otra
+base de datos. Consulta las opciones con `uv run python -m agent --help`.
+
+En [config/agents.json](config/agents.json) puedes personalizar:
+
+- `system_prompt`: instrucciones del agente.
+- `tone`: estilo de respuesta solicitado al modelo.
+- `skills`: capacidades habilitadas y orden de ejecución.
+- `default_agent`: agente usado cuando se omite `--agente`.
+- `llm`: proveedor y modelo.
+
+El **analista** resume y explica rechazos; el **auditor** resume, detecta
+patrones y sugiere ajustes. Las cuatro skills están en `src/skills/`, cada una
+con `SKILL.md` y `handler.py`.
+
+El proveedor predeterminado `mock` devuelve un informe determinista: no ejecuta
+un modelo ni interpreta la petición libre o el tono. Para obtener respuestas
+generadas por IA configura `openai-compatible` siguiendo la
+[guía de arquitectura](docs/arquitectura.md#proveedores-llm).
+
+### Añadir una skill en tres pasos
+
+1. Crea `src/skills/mi_skill/` con `__init__.py` y `SKILL.md` que declare
+   `name`, `description` y, opcionalmente, `requires`.
+2. Implementa `handler.py` con `handle(context)` que devuelva `SkillResult`.
+3. Añade `mi_skill` a la lista `skills` del agente en `config/agents.json`.
+
+El descubrimiento es automático. Hay un ejemplo completo en la guía de arquitectura.
 
 ## Pruebas
 
@@ -122,6 +166,11 @@ uv run --extra dev pytest
 Las pruebas usan bases temporales y no modifican el historial local.
 
 ## Documentación de diseño
+
+- [Auditoría de refactorización](docs/auditoria-refactor.md)
+- [Arquitectura de agentes y skills](docs/arquitectura.md)
+- [Mi reflexión sobre el proyecto](docs/entrega-refactorizacion.md#mi-reflexión-sobre-el-proyecto): relato en primera persona de mi experiencia y comprobaciones, redactado con apoyo de IA.
+- [Evidencia de refactorización](docs/entrega-refactorizacion.md)
 
 - [Especificación](specs/001-transaction-normalization/spec.md)
 - [Plan técnico](specs/001-transaction-normalization/plan.md)
